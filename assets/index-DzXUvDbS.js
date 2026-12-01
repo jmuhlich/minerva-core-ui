@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-DFxVgcOq.js","./pako.esm-KbdoS3Oq.js","./lerc-DVeZc25U.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-ePTRtR_3.js","./pako.esm-KbdoS3Oq.js","./lerc-V4NWZIsp.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -17428,6 +17428,7 @@ let __tla = (async () => {
     translateY: numberType().default(0),
     displayScale: numberType().positive().default(1),
     opacity: numberType().min(0).max(1).default(1),
+    shownOpacity: numberType().min(0).max(1).optional(),
     umPerPixel: numberType().positive().optional(),
     channels: arrayType(ImageChannelSchema),
     source: ImageSourceSchema.optional()
@@ -17438,7 +17439,8 @@ let __tla = (async () => {
     color: ColorSchema,
     lowerLimit: numberType(),
     upperLimit: numberType(),
-    maskVisualization: MaskVisualizationSchema.optional()
+    maskVisualization: MaskVisualizationSchema.optional(),
+    awaitingColor: booleanType().optional()
   });
   const ChannelGroupSchema = objectType({
     id: IdSchema,
@@ -18164,7 +18166,7 @@ let __tla = (async () => {
   }
   function effectiveSourceLimits(channel) {
     const { lowerLimit: lo, upperLimit: hi2, gmmContrastLimits: fit } = channel;
-    if (hasOwnLimits(channel)) return [
+    if (lo != null && hi2 != null) return [
       lo,
       hi2
     ];
@@ -18313,7 +18315,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "e1a860dca8599521efb370ba14ee6da45476227d"
+    "VITE_APP_GIT_SHA": "3c6ca9c13402a033145dfe19b7606cbb836865f0"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
   const getTrackedConnectionState = (name2) => {
@@ -78386,26 +78388,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-G0Yr_LS-.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-AD7Avzfc.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-tzXShJkL.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-DPaUqfdW.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-IBwref9K.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-Bhv2pNwD.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-DFxVgcOq.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-kcz_M8Og.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-DVeZc25U.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-ePTRtR_3.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-CzvmnV70.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-V4NWZIsp.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-C5mN-cdr.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-BjFcRxJC.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-CMtyIZI8.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-BsRy54yl.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -87678,20 +87680,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     next2[idx] = row2;
     return next2;
   }
-  function setImageOpacity(images, imageId, opacity) {
-    const idx = images.findIndex((im) => im.id === imageId);
-    if (idx < 0) return images;
-    const nextOpacity = clampImageOpacity(opacity);
-    if (clampImageOpacity(images[idx].opacity) === nextOpacity) return images;
-    const next2 = [
-      ...images
-    ];
-    next2[idx] = {
-      ...next2[idx],
-      opacity: nextOpacity
-    };
-    return next2;
-  }
   function rebindReplacementImageChannels(previous2, incoming) {
     if (previous2.channels.length !== incoming.channels.length) {
       return {
@@ -87725,6 +87713,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       contentRole: previous2.contentRole ?? incoming.contentRole,
       rgbDisplay: previous2.rgbDisplay ?? incoming.rgbDisplay,
       opacity: clampImageOpacity(previous2.opacity),
+      shownOpacity: previous2.shownOpacity,
       label: previous2.label
     };
   }
@@ -91460,29 +91449,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     }
     return optimizePaletteSlots(slots, lockedChannelRowIds);
   }
-  function applyOptimizedColorsToChannelGroup(channelGroups, groupId, colors, options) {
-    const locked = options == null ? void 0 : options.lockedChannelRowIds;
-    return channelGroups.map((g2) => {
-      if (g2.id !== groupId) return g2;
-      const channels2 = g2.channels.map((gc2, i2) => {
-        if (locked == null ? void 0 : locked.has(gc2.id)) return gc2;
-        const c2 = colors[i2];
-        if (!c2) return gc2;
-        return {
-          ...gc2,
-          color: {
-            r: c2.r,
-            g: c2.g,
-            b: c2.b
-          }
-        };
-      });
-      return {
-        ...g2,
-        channels: channels2
-      };
-    });
-  }
   function usesDefaultImportGrouping(channelGroups) {
     if (channelGroups.length === 0) return false;
     return channelGroups.every((g2) => /^Group \d+$/.test(g2.name) && g2.channels.length >= 1 && g2.channels.length <= DEFAULT_VISIBLE_INTENSITY_CHANNELS);
@@ -91860,7 +91826,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     const doc = useDocumentStore.getState();
     const sourceChannels2 = flattenImageChannelsInDocumentOrder(doc.images);
     const shown = sourceChannels2.find((sc2) => sc2.id === sourceChannelId);
-    if (!shown || !isImportPaletteSource(shown, sourceChannels2)) {
+    if (!shown || !isImportPaletteSource(shown, sourceChannels2) || shown.color && !isStackSeedColor(shown.color)) {
       return Promise.resolve();
     }
     const locked = slotsOnScreen(sourceChannels2, shown.id);
@@ -92546,8 +92512,9 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     g: 0,
     b: 0
   };
-  function isAwaitingColor(color2) {
-    return !color2.r && !color2.g && !color2.b;
+  function isAwaitingColor(row2) {
+    const { r: r2, g: g2, b: b2 } = row2.color;
+    return row2.awaitingColor === true && !r2 && !g2 && !b2;
   }
   function setGroupsInLastStep(groups2) {
     const history = useDocumentStore.temporal.getState();
@@ -92561,12 +92528,13 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   function seedAwaitingRows(groupId) {
     const groups2 = useDocumentStore.getState().channelGroups;
     const group2 = groups2.find((g2) => g2.id === groupId);
-    if (!(group2 == null ? void 0 : group2.channels.some((gc2) => isAwaitingColor(gc2.color)))) return;
+    if (!(group2 == null ? void 0 : group2.channels.some(isAwaitingColor))) return;
     setGroupsInLastStep(groups2.map((g2) => g2 !== group2 ? g2 : {
       ...g2,
-      channels: g2.channels.map((gc2, i2) => isAwaitingColor(gc2.color) ? {
+      channels: g2.channels.map((gc2, i2) => isAwaitingColor(gc2) ? {
         ...gc2,
-        color: seedRgbForGroupChannelIndex(i2)
+        color: seedRgbForGroupChannelIndex(i2),
+        awaitingColor: void 0
       } : gc2)
     }));
   }
@@ -92588,10 +92556,26 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     useAppStore.getState().clearChannelRendering();
     try {
       const colors = await optimizeChannelGroupWithLocks(group2, keep);
-      const next2 = applyOptimizedColorsToChannelGroup(useDocumentStore.getState().channelGroups, groupId, colors, {
-        lockedChannelRowIds: keep
+      const byRow = new Map(group2.channels.map((gc2, i2) => [
+        gc2.id,
+        colors[i2]
+      ]));
+      const next2 = useDocumentStore.getState().channelGroups.map((g2) => g2.id !== groupId ? g2 : {
+        ...g2,
+        channels: g2.channels.map((gc2) => {
+          const c2 = byRow.get(gc2.id);
+          return !c2 || keep.has(gc2.id) ? gc2 : {
+            ...gc2,
+            color: {
+              r: c2.r,
+              g: c2.g,
+              b: c2.b
+            },
+            awaitingColor: void 0
+          };
+        })
       });
-      if (group2.channels.some((gc2) => isAwaitingColor(gc2.color))) {
+      if (group2.channels.some(isAwaitingColor)) {
         setGroupsInLastStep(next2);
       } else {
         useDocumentStore.getState().setChannelGroups(next2);
@@ -92608,10 +92592,10 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function colorAwaitingRows(groupId) {
     const group2 = useDocumentStore.getState().channelGroups.find((g2) => g2.id === groupId);
-    if (!(group2 == null ? void 0 : group2.channels.some((gc2) => isAwaitingColor(gc2.color)))) return;
+    if (!(group2 == null ? void 0 : group2.channels.some(isAwaitingColor))) return;
     const keep = new Set(lockedRows(group2));
     for (const gc2 of group2.channels) {
-      if (!isAwaitingColor(gc2.color)) keep.add(gc2.id);
+      if (!isAwaitingColor(gc2)) keep.add(gc2.id);
     }
     void optimizeGroupColors(groupId, keep);
   }
@@ -92778,7 +92762,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
   }
   function displayHex(state, sourceId, row2) {
     const sc2 = findChannel(state, sourceId);
-    if (!sc2 || row2 && isAwaitingColor(row2.color)) return "";
+    if (!sc2 || row2 && isAwaitingColor(row2)) return "";
     return assignedDisplayHex(sc2, state.sourceChannels, row2 ?? null, state.channelRendering) ?? "";
   }
   function shownHex(state, sourceId) {
@@ -93095,9 +93079,12 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       adoptHomeStyle(state, newRows, recolor);
       if (optimize) {
         for (const row2 of newRows) {
-          if (recolor.has(row2.id)) row2.color = {
-            ...AWAITING_COLOR
-          };
+          if (recolor.has(row2.id)) {
+            row2.color = {
+              ...AWAITING_COLOR
+            };
+            row2.awaitingColor = true;
+          }
         }
       }
       awaitGroupRowFits(newRows);
@@ -93504,33 +93491,31 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       };
     }, []);
   }
-  const channelRowMain = "_channelRowMain_5lz5e_3";
-  const channelRowTitle = "_channelRowTitle_5lz5e_10";
-  const channelRowMid = "_channelRowMid_5lz5e_20";
-  const channelRowMainMask = "_channelRowMainMask_5lz5e_28";
-  const channelNameSlot = "_channelNameSlot_5lz5e_37";
-  const channelRowTrailing = "_channelRowTrailing_5lz5e_52";
-  const maskModeControls = "_maskModeControls_5lz5e_68";
-  const maskModeGroup = "_maskModeGroup_5lz5e_77";
-  const maskModeGroupLabel = "_maskModeGroupLabel_5lz5e_86";
-  const maskControlsPanel = "_maskControlsPanel_5lz5e_94";
-  const maskVizToggle = "_maskVizToggle_5lz5e_99";
-  const cursorHintHost = "_cursorHintHost_5lz5e_111";
-  const cursorHint = "_cursorHint_5lz5e_111";
-  const channelVisibilityButton = "_channelVisibilityButton_5lz5e_138";
-  const channelVisibilityButtonHidden = "_channelVisibilityButtonHidden_5lz5e_162";
-  const channelColorSwatch = "_channelColorSwatch_5lz5e_167";
-  const channelColorSwatchUnfilled = "_channelColorSwatchUnfilled_5lz5e_177";
-  const maskVizOption = "_maskVizOption_5lz5e_195";
-  const maskVizOptionActive = "_maskVizOptionActive_5lz5e_220";
-  const maskVizIconOutline = "_maskVizIconOutline_5lz5e_225";
-  const maskVizIconFull = "_maskVizIconFull_5lz5e_226";
-  const maskVizSwatchWhite = "_maskVizSwatchWhite_5lz5e_227";
-  const maskVizSwatchRandom = "_maskVizSwatchRandom_5lz5e_228";
-  const channelRow = "_channelRow_5lz5e_3";
-  const lookInline = "_lookInline_5lz5e_271";
-  const lookCompact = "_lookCompact_5lz5e_301";
-  const labelSlot = "_labelSlot_5lz5e_333";
+  const channelRowMain = "_channelRowMain_1rnhu_3";
+  const channelRowTitle = "_channelRowTitle_1rnhu_10";
+  const channelRowMid = "_channelRowMid_1rnhu_20";
+  const channelRowMainMask = "_channelRowMainMask_1rnhu_28";
+  const channelNameSlot = "_channelNameSlot_1rnhu_37";
+  const channelRowTrailing = "_channelRowTrailing_1rnhu_52";
+  const maskModeControls = "_maskModeControls_1rnhu_68";
+  const maskModeGroup = "_maskModeGroup_1rnhu_77";
+  const maskModeGroupLabel = "_maskModeGroupLabel_1rnhu_86";
+  const maskControlsPanel = "_maskControlsPanel_1rnhu_94";
+  const maskVizToggle = "_maskVizToggle_1rnhu_99";
+  const cursorHintHost = "_cursorHintHost_1rnhu_111";
+  const cursorHint = "_cursorHint_1rnhu_111";
+  const channelVisibilityButton = "_channelVisibilityButton_1rnhu_138";
+  const channelVisibilityButtonHidden = "_channelVisibilityButtonHidden_1rnhu_162";
+  const maskVizOption = "_maskVizOption_1rnhu_167";
+  const maskVizOptionActive = "_maskVizOptionActive_1rnhu_192";
+  const maskVizIconOutline = "_maskVizIconOutline_1rnhu_197";
+  const maskVizIconFull = "_maskVizIconFull_1rnhu_198";
+  const maskVizSwatchWhite = "_maskVizSwatchWhite_1rnhu_199";
+  const maskVizSwatchRandom = "_maskVizSwatchRandom_1rnhu_200";
+  const channelRow = "_channelRow_1rnhu_3";
+  const lookInline = "_lookInline_1rnhu_243";
+  const lookCompact = "_lookCompact_1rnhu_274";
+  const labelSlot = "_labelSlot_1rnhu_295";
   const styles$z = {
     channelRowMain,
     channelRowTitle,
@@ -93547,8 +93532,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     cursorHint,
     channelVisibilityButton,
     channelVisibilityButtonHidden,
-    channelColorSwatch,
-    channelColorSwatchUnfilled,
     maskVizOption,
     maskVizOptionActive,
     maskVizIconOutline,
@@ -95222,24 +95205,24 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       }
     };
   }
-  const wrap$2 = "_wrap_1l99m_1";
-  const histogramHost = "_histogramHost_1l99m_13";
-  const histogramPlot = "_histogramPlot_1l99m_22";
-  const histogramPlotTrimmed = "_histogramPlotTrimmed_1l99m_30";
-  const histogramLoading = "_histogramLoading_1l99m_35";
-  const histogramLoadingVisible = "_histogramLoadingVisible_1l99m_47";
-  const sliderRow = "_sliderRow_1l99m_52";
-  const histogramSvg = "_histogramSvg_1l99m_56";
-  const axisBreak = "_axisBreak_1l99m_64";
-  const histogramFill = "_histogramFill_1l99m_89";
-  const histogramLine = "_histogramLine_1l99m_94";
-  const histogramOutOfRange = "_histogramOutOfRange_1l99m_101";
-  const rangeInput = "_rangeInput_1l99m_118";
-  const rangeInputMin = "_rangeInputMin_1l99m_143";
-  const rangeInputMax = "_rangeInputMax_1l99m_150";
-  const limitInput = "_limitInput_1l99m_188";
-  const wrapInline = "_wrapInline_1l99m_207";
-  const wrapCompact = "_wrapCompact_1l99m_236";
+  const wrap$2 = "_wrap_16rb9_1";
+  const histogramHost = "_histogramHost_16rb9_13";
+  const histogramPlot = "_histogramPlot_16rb9_22";
+  const histogramPlotTrimmed = "_histogramPlotTrimmed_16rb9_30";
+  const histogramLoading = "_histogramLoading_16rb9_35";
+  const histogramLoadingVisible = "_histogramLoadingVisible_16rb9_47";
+  const sliderRow = "_sliderRow_16rb9_52";
+  const histogramSvg = "_histogramSvg_16rb9_56";
+  const axisBreak = "_axisBreak_16rb9_64";
+  const histogramFill = "_histogramFill_16rb9_89";
+  const histogramLine = "_histogramLine_16rb9_94";
+  const histogramOutOfRange = "_histogramOutOfRange_16rb9_101";
+  const rangeInput = "_rangeInput_16rb9_118";
+  const rangeInputMin = "_rangeInputMin_16rb9_143";
+  const rangeInputMax = "_rangeInputMax_16rb9_150";
+  const limitInput = "_limitInput_16rb9_188";
+  const wrapInline = "_wrapInline_16rb9_201";
+  const wrapCompact = "_wrapCompact_16rb9_230";
   const styles$u = {
     wrap: wrap$2,
     histogramHost,
@@ -95627,7 +95610,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ].filter(Boolean).join(" "),
       children: [
         jsxRuntimeExports.jsx("input", {
-          type: "number",
+          type: "text",
+          inputMode: "numeric",
           className: `${minervaTheme.input} ${styles$u.limitInput}`,
           value: minInput,
           "aria-label": `${props.channelLabel} contrast minimum value`,
@@ -95764,7 +95748,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
           })
         }),
         jsxRuntimeExports.jsx("input", {
-          type: "number",
+          type: "text",
+          inputMode: "numeric",
           className: `${minervaTheme.input} ${styles$u.limitInput}`,
           value: maxInput,
           "aria-label": `${props.channelLabel} contrast maximum value`,
@@ -95786,26 +95771,28 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       ]
     });
   }
-  function ChannelColorSwatchButton(props) {
-    const { hex, title: title7, ariaLabel, busy, filled = true, onClick } = props;
-    const fill = Boolean(hex) && filled;
-    return jsxRuntimeExports.jsx("button", {
-      type: "button",
-      className: [
-        minervaTheme.focusRing,
-        styles$z.channelColorSwatch,
-        fill ? null : styles$z.channelColorSwatchUnfilled,
-        busy ? minervaTheme.busyOverlay : null
-      ].filter(Boolean).join(" "),
-      style: fill ? {
-        backgroundColor: `#${hex}`
-      } : hex ? {
-        "--swatch-color": `#${hex}`
-      } : void 0,
-      title: busy ? "Optimizing color\u2026" : title7,
+  const SvgAnnotationColor = (props) => reactExports.createElement("svg", {
+    width: "1em",
+    height: "1em",
+    viewBox: "0 0 24 24",
+    fill: "currentColor",
+    xmlns: "http://www.w3.org/2000/svg",
+    ...props
+  }, reactExports.createElement("path", {
+    d: "M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"
+  }));
+  function ChannelColorButton(props) {
+    const { ariaLabel, busy, onClick } = props;
+    return jsxRuntimeExports.jsx(PanelIconButton, {
+      variant: "row",
+      className: busy ? minervaTheme.busyOverlay : void 0,
+      title: busy ? "Optimizing color\u2026" : "Change color",
       "aria-label": busy ? "Optimizing color\u2026" : ariaLabel,
       "aria-busy": busy || void 0,
-      onClick
+      onClick,
+      children: jsxRuntimeExports.jsx(SvgAnnotationColor, {
+        "aria-hidden": true
+      })
     });
   }
   function MaskVizButton(props) {
@@ -95901,7 +95888,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     });
   }
   function ChannelRow(props) {
-    const { visible, contrast, trailing: trailing2, isMask, maskVisualization, onMaskVisualizationChange, maskFooter, maskAction, maskAriaLabel, colorHex, colorAriaLabel, busy, fitting, onColorClick } = props;
+    const { contrast, trailing: trailing2, isMask, maskVisualization, onMaskVisualizationChange, maskFooter, maskAction, maskAriaLabel, colorAriaLabel, busy, fitting, onColorClick } = props;
     const showMask = isMask && maskVisualization;
     const showColor = !isMask && onColorClick;
     return jsxRuntimeExports.jsxs("div", {
@@ -95939,11 +95926,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
                 }) : null
               ]
             }),
-            showColor ? jsxRuntimeExports.jsx(ChannelColorSwatchButton, {
-              hex: colorHex,
+            showColor ? jsxRuntimeExports.jsx(ChannelColorButton, {
               busy,
-              filled: visible,
-              title: "Change color",
               ariaLabel: colorAriaLabel ?? "Change color",
               onClick: onColorClick
             }) : null,
@@ -98219,7 +98203,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     if (!sc2) return null;
     const rgbDisplay = isRgbDisplayChannel(sc2, sourceChannels2);
     const color2 = effectiveDisplayColor(sc2, sourceChannels2, gc2);
-    const hex = assignedDisplayHex(sc2, sourceChannels2, gc2, channelRendering);
     const palettePending = palettePendingIds.includes(sc2.id);
     const showHistogram = contrastEditable && isImageChannel(sc2) && !rgbDisplay;
     const colorTargetForRow = gc2 && chip.groupId ? {
@@ -98272,7 +98255,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         jsxRuntimeExports.jsx(ChannelRow, {
-          visible: chip.visible,
           fitting: gmmPendingIds.includes(sc2.id),
           look: props.look,
           label: props.label,
@@ -98286,7 +98268,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
             onMaskVisualizationChange: syncMask
           } : !rgbDisplay ? {
             busy: palettePending,
-            colorHex: hex,
             colorAriaLabel: `Change color of ${sc2.name}`,
             onColorClick: (e2) => {
               e2.stopPropagation();
@@ -98495,6 +98476,11 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     };
     const collapse = () => channelActions.clearGroup();
     const { over: over2, dropProps } = useGroupDrop(group2.id);
+    reactExports.useEffect(() => {
+      colorAwaitingRows(group2.id);
+    }, [
+      group2.id
+    ]);
     const ref = reactExports.useRef(null);
     const optimizable = canOptimize(group2, state.sourceChannels);
     const shown = isGroupShown(state, group2);
@@ -98745,7 +98731,15 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
       "aria-label": `${shown ? "Hide" : "Show"} ${label2}`,
       onClick: () => {
         const doc = useDocumentStore.getState();
-        doc.setImages(setImageOpacity(doc.images, image2.id, shown ? 0 : 1));
+        doc.setImages(doc.images.map((im) => im.id !== image2.id ? im : shown ? {
+          ...im,
+          opacity: 0,
+          shownOpacity: clampImageOpacity(im.opacity)
+        } : {
+          ...im,
+          opacity: im.shownOpacity ?? 1,
+          shownOpacity: void 0
+        }));
       },
       children: [
         shown && pct2 < 100 ? jsxRuntimeExports.jsxs("span", {
@@ -174006,8 +174000,8 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-11-30T19:54:43.676Z";
-    const sha = "e1a860dca8599521efb370ba14ee6da45476227d";
+    const iso = "2026-12-01T16:47:49.685Z";
+    const sha = "3c6ca9c13402a033145dfe19b7606cbb836865f0";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const text2 = [
@@ -175073,16 +175067,6 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     y2: 10.17,
     stroke: "currentColor",
     strokeWidth: 1
-  }));
-  const SvgAnnotationColor = (props) => reactExports.createElement("svg", {
-    width: "1em",
-    height: "1em",
-    viewBox: "0 0 24 24",
-    fill: "currentColor",
-    xmlns: "http://www.w3.org/2000/svg",
-    ...props
-  }, reactExports.createElement("path", {
-    d: "M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"
   }));
   const SvgCursor = (props) => reactExports.createElement("svg", {
     width: "1em",
@@ -253174,7 +253158,7 @@ float apply_contrast_limits(float intensity, vec2 contrastLimits) {
     return copy2;
   }
   function WorkerWrapper$1(options) {
-    return new Worker("" + new URL("jpegExport.worker-CaMG52D3.js", import.meta.url).href, {
+    return new Worker("" + new URL("jpegExport.worker-BdtAa-k_.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
